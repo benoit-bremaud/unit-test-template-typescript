@@ -42,6 +42,16 @@ describe("parseLink", () => {
     expect(act).toThrow("InvalidTag");
   });
 
+  it("should throw InvalidTag for multiple anchor tags", () => {
+    // arrange
+    // act
+    const act = () =>
+      parseLink('<a href="https://a.com">x</a><a href="https://b.com">y</a>');
+
+    // assert
+    expect(act).toThrow("InvalidTag");
+  });
+
   it("should throw InvalidText when the text is empty", () => {
     // arrange
     // act

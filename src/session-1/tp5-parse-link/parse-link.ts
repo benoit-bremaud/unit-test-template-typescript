@@ -1,6 +1,7 @@
 export function parseLink(html: string): { href: string; text: string } {
   // 1. Extraire href + texte d'une balise <a href="...">texte</a>
-  const tagMatch = html.trim().match(/^<a\s+href="([^"]*)">([\s\S]*)<\/a>$/);
+  //    [^<] dans le texte interdit toute balise imbriquée (rejette le multi-<a>)
+  const tagMatch = html.trim().match(/^<a\s+href="([^"]*)">([^<]*)<\/a>$/);
   if (!tagMatch) {
     throw new Error("InvalidTag");
   }
